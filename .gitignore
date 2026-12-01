@@ -211,3 +211,6 @@ pip-selfcheck.json
 data/VARV48_Li2007/dataset_final.fasta
 data/ZIKV479_Zadra2024/dataset_final.fasta
 data/ZIKV433_Zadra2024_filtrado/dataset_final.fasta
+
+# Conjuntos de dados vão por zip, nunca pelo repositório
+akoflow/data/

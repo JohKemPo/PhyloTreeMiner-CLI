@@ -1,0 +1,42 @@
+# Versões pinadas: o mesmo commit tem de produzir o mesmo ambiente em
+# qualquer máquina. Ver o cabeçalho de environment.yml.
+pdoc3==0.11.1
+biopython==1.81
+dendropy==4.6.1
+mlxtend==0.23.1
+pandas==2.2.2
+numpy==1.26.4
+parsl==2024.8.26
+tqdm==4.65.1
+matplotlib==3.9.0
+seaborn==0.13.2
+neo4j==5.20.0
+dash==3.1.1
+dash-bio==1.0.1
+fastapi==0.141.1
+uvicorn[standard]==0.52.4
+python-multipart==0.0.32
+aiofiles==25.1.0
+owid-catalog==0.3.11
+ijson==3.5.1
+ete3==3.1.3
+PyQt5==5.15.11
+python-dotenv==1.0.1
+psutil==5.9.8
+httpx==0.28.1
+pydantic-settings==2.15.0
+# TreeTime: segunda implementação independente de datação, oráculo cruzado do
+# LSD2 em E12 (docs/science/15-datacao-leve-e12.md §12). Vem pelo pip e não pelo
+# bioconda de propósito: o pacote conda `treetime=0.12.1` arrasta numpy 2.2.6,
+# pandas 2.3.3, biopython 1.88 e matplotlib 3.10 por cima dos pinos acima
+# (medido com `conda install --dry-run`). O wheel usa as versões já pinadas.
+# scipy fica pinado porque os otimizadores do TreeTime saem dele: a versão faz
+# parte do resultado, como a do inferidor (DEC-044).
+phylo-treetime==0.12.1
+scipy==1.15.3
+# PROV (W3C PROV-DM/PROV-JSON): conversor manifest.json -> proveniência padrão,
+# DEC-147 (`docs/science/scripts/gerar_prov.py`). Puro Python e sem dependência
+# obrigatória (rdflib/lxml/networkx só nos extras, que não entram): `pip install
+# --dry-run prov` no env do projeto instalou só `prov-3.2.2` e `pip check` segue
+# limpo. Por isso vai pelo pip e não precisa de linha no environment.yml.
+prov==3.2.2
