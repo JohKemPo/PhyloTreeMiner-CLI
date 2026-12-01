@@ -1,0 +1,33 @@
+{
+    "log_file": true,
+    "project_name": "Teste_Neo4j",
+    "output_log": "/home/joh/Documentos/GIT/PhyloTreeMiner/BioComp_UFF/projects/Teste_Neo4j/out",
+    "tree_config": {
+        "mode": "advanced",
+        "ignore_mode": [
+            "parsimony"
+        ],
+        "construct_tree_method": "nj",
+        "align_method": "mafft",
+        "num_threads": 1,
+        "input_path": "/home/joh/Documentos/GIT/PhyloTreeMiner/BioComp_UFF/data/Zika479_Test",
+        "output_path": "/home/joh/Documentos/GIT/PhyloTreeMiner/BioComp_UFF/projects/Teste_Neo4j/out",
+        "output_format": "nexus"
+    },
+    "subtree_config": {
+        "construct_tree_method": "distance",
+        "input_path": "/home/joh/Documentos/GIT/PhyloTreeMiner/BioComp_UFF/projects/Teste_Neo4j/out/Trees",
+        "output_path": "/home/joh/Documentos/GIT/PhyloTreeMiner/BioComp_UFF/projects/Teste_Neo4j/out",
+        "input_format": "nexus",
+        "output_format": "nexus",
+        "resume_infos": true,
+        "save_metadata": true,
+        "subtree_miner": true,
+        "subtree_miner_configs": {
+            "mode": "OFST",
+            "save_fpmax": true,
+            "output_path": "/home/joh/Documentos/GIT/PhyloTreeMiner/BioComp_UFF/projects/Teste_Neo4j/out",
+            "support_fpmax": "auto"
+        }
+    }
+}

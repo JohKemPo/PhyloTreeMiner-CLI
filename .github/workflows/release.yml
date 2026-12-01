@@ -1,0 +1,28 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - id: versao
+        run: python3 .github/release.py
+
+      - if: steps.versao.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSAO: ${{ steps.versao.outputs.version }}
+        run: gh release create "$VERSAO" --target "$GITHUB_SHA" --title "$VERSAO" --notes-file release_notes.md
