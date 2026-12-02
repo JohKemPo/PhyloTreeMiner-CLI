@@ -1,7 +1,7 @@
 """Calcula a próxima versão a partir dos títulos `Tipo | descrição` desde a última tag `vX.Y.Z`.
 
 Feat sobe o minor; Fix, Chore, Infra, Data e Sinc sobem o patch; Doc e o resto não geram release.
-`Tipo!` no título ou `BREAKING CHANGE` no corpo sobe o major.
+`Tipo!` no título ou um rodapé `BREAKING CHANGE:` no início de linha sobe o major.
 """
 import os
 import re
@@ -33,7 +33,7 @@ def commits_desde(tag):
 def nivel(titulo, corpo):
     prefixo = titulo.split("|", 1)[0] if "|" in titulo else ""
     tipos = re.findall(r"([A-Za-z]+)(!?)", prefixo)
-    if any(excl for _, excl in tipos) or "BREAKING CHANGE" in corpo:
+    if any(excl for _, excl in tipos) or re.search(r"(?m)^BREAKING CHANGE:", corpo):
         return 3
     return max((NIVEL.get(t.lower(), 0) for t, _ in tipos), default=0)
 
