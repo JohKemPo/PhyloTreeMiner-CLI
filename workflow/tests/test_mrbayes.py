@@ -160,11 +160,12 @@ class TestGate(unittest.TestCase):
                 self.assertTrue(motivo)
 
 
+ALN_ZIKA21 = os.path.join("projects", "Zika_21seq_validacao", "out", "Align", "dataset_final_mafft.aln")
+
+
 def _aln_zika(ntax):
     from Bio import AlignIO
-    caminho = os.path.join("projects", "Zika_21seq_validacao", "out", "Align",
-                           "dataset_final_mafft.aln")
-    return AlignIO.read(caminho, "fasta")[:ntax]
+    return AlignIO.read(ALN_ZIKA21, "fasta")[:ntax]
 
 
 class TestConstrutorComFerramentaSubstituida(unittest.TestCase):
@@ -345,6 +346,7 @@ class TestProbabilidadePosterior(unittest.TestCase):
 
 
 @unittest.skipUnless(resolve_tool("mrbayes"), "MrBayes (mb) ausente")
+@unittest.skipUnless(os.path.isfile(ALN_ZIKA21), "alinhamento do Zika-21 ausente (artefato local de projects/)")
 class TestMrBayesDeVerdade(unittest.TestCase):
     """O binário real. Poucos segundos cada: 5-8 táxons, ngen pequeno."""
 
